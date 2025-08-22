@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    
+    <!-- Responsive Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    
+    <!-- Theme Color (Dynamic based on time of day) -->
+    <meta name="theme-color" content="#2d95bd" id="theme-color-meta" />
+    
+    <!-- Apple Mobile Web App Capable -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Weather Forecast" />
+    
+    <!-- Microsoft Pinned Site -->
+    <meta name="application-name" content="Weather Forecast" />
+    <meta name="msapplication-TileColor" content="#2d95bd" />
+    <meta name="msapplication-config" content="%PUBLIC_URL%/browserconfig.xml" />
+    
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="Real-time weather forecasting app with current conditions and 7-day forecasts. Get accurate weather data for over 200,000 cities worldwide."
+    />
+    <meta name="keywords" content="weather, forecast, temperature, humidity, wind, precipitation, meteorology" />
+    <meta name="author" content="Weather Forecast Team" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://weather-forecast-app.com/" />
+    <meta property="og:title" content="Weather Forecast - Real-time Weather Data" />
+    <meta property="og:description" content="Get accurate weather forecasts and current conditions for any location worldwide." />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://weather-forecast-app.com/" />
+    <meta property="twitter:title" content="Weather Forecast - Real-time Weather Data" />
+    <meta property="twitter:description" content="Get accurate weather forecasts and current conditions for any location worldwide." />
+    <meta property="twitter:image" content="%PUBLIC_URL%/twitter-image.png" />
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="%PUBLIC_URL%/logo.png" as="image" />
+    <link rel="preload" href="%PUBLIC_URL%/splash-icon.svg" as="image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png" />
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Weather Forecast App",
+      "description": "Real-time weather forecasting application with current conditions and extended forecasts",
+      "url": "https://weather-forecast-app.com",
+      "applicationCategory": "WeatherApplication",
+      "operatingSystem": "Web Browser",
+      "permissions": "geolocation",
+      "featureList": [
+        "Current weather conditions",
+        "7-day weather forecast", 
+        "Temperature data",
+        "Humidity levels",
+        "Wind speed and direction",
+        "Precipitation forecasts"
+      ],
+      "screenshot": "%PUBLIC_URL%/screenshot.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    
+    <title>The Weather | Current & Forecasting</title>
+    
+    <!-- Dynamic Theme Script -->
+    <script>
+      // Set theme color based on time of day
+      function setThemeBasedOnTime() {
+        const now = new Date();
+        const hours = now.getHours();
+        let themeColor;
+        
+        if (hours >= 6 && hours < 18) {
+          themeColor = '#2d95bd'; // Daytime blue
+        } else if (hours >= 18 && hours < 21) {
+          themeColor = '#ff6b35'; // Sunset orange
+        } else {
+          themeColor = '#1a365d'; // Nighttime dark blue
+        }
+        
+        document.documentElement.setAttribute('data-theme', hours >= 6 && hours < 18 ? 'day' : 'night');
+        document.getElementById('theme-color-meta').setAttribute('content', themeColor);
+        
+        // Update title with time-based greeting
+        const greeting = hours < 12 ? 'Morning' : hours < 18 ? 'Afternoon' : 'Evening';
+        document.title = `${greeting} Weather | Current & Forecasting`;
+      }
+      
+      // Initialize theme on load
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setThemeBasedOnTime);
+      } else {
+        setThemeBasedOnTime();
+      }
+      
+      // Update theme every hour
+      setInterval(setThemeBasedOnTime, 3600000); // Every hour
+    </script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('%PUBLIC_URL%/sw.js')
+            .then(function(registration) {
+              console.log('SW registered: ', registration);
+            })
+            .catch(function(registrationError) {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </head>
+  
+  <body>
+    <noscript>
+      <div style="text-align: center; padding: 2rem; background: #f0f0f0; color: #333;">
+        <h2>JavaScript Required</h2>
+        <p>This weather forecasting application requires JavaScript to function properly.</p>
+        <p>Please enable JavaScript in your browser settings to continue.</p>
+      </div>
+    </noscript>
+    
+    <div id="root" role="main" aria-label="Weather Forecast Application"></div>
+    
+    <!-- Loading Fallback -->
+    <div id="loading-fallback" style="display: none; text-align: center; padding: 2rem;">
+      <p>Loading weather data...</p>
+    </div>
+    
+    <!-- Error Boundary Script -->
+    <script>
+      // Global error handler for better user experience
+      window.addEventListener('error', function(e) {
+        console.error('Application error:', e.error);
+        const fallback = document.getElementById('loading-fallback');
+        if (fallback) {
+          fallback.style.display = 'block';
+          fallback.innerHTML = `
+            <h3>Something went wrong</h3>
+            <p>We're having trouble loading the weather data. Please try refreshing the page.</p>
+            <button onclick="window.location.reload()" style="padding: 10px 20px; background: #2d95bd; color: white; border: none; border-radius: 5px; cursor: pointer;">
+              Refresh Page
+            </button>
+          `;
+        }
+      });
+    </script>
+  </body>
+</html>

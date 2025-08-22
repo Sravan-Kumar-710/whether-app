@@ -1,0 +1,375 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Color Variables */
+  --primary-gradient: linear-gradient(135deg, #1239e8 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --sunny-gradient: linear-gradient(135deg, #ff9a9e 0%, #f28365 100%);
+  --cloudy-gradient: linear-gradient(135deg, #22c9c0 0%, #66a6ff 100%);
+  --rainy-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --stormy-gradient: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+  --night-gradient: linear-gradient(135deg, #0c2461 0%, #1e3c72 50%, #2a5298 100%);
+  
+  /* Weather-specific color themes */
+  --sunny-primary: #ff6b6b;
+  --sunny-secondary: #ff9a3c;
+  --sunny-accent: #ffd93d;
+  
+  --cloudy-primary: #4d96ff;
+  --cloudy-secondary: #6bcb77;
+  --cloudy-accent: #4d96ff;
+  
+  --rainy-primary: #4facfe;
+  --rainy-secondary: #00f2fe;
+  --rainy-accent: #5c7cfa;
+  
+  --stormy-primary: #4b6cb7;
+  --stormy-secondary: #182848;
+  --stormy-accent: #9b59b6;
+  
+  --night-primary: #0c2461;
+  --night-secondary: #1e3c72;
+  --night-accent: #3498db;
+  
+  --default-primary: #2549e9;
+  --default-secondary: #764ba2;
+  --default-accent: #f093fb;
+  
+  --primary-bg: rgba(255, 255, 255, 0.1);
+  --secondary-bg: rgba(255, 255, 255, 0.05);
+  --card-bg: rgba(255, 255, 255, 0.15);
+  --hover-bg: rgba(255, 255, 255, 0.2);
+  
+  --text-primary: #ec7070;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --text-muted: rgba(255, 255, 255, 0.6);
+  
+  --border-color: rgba(255, 255, 255, 0.2);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --glow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Weather-specific text and border colors */
+body.sunny {
+  --text-primary: #2d3436;
+  --text-secondary: rgba(45, 52, 54, 0.8);
+  --text-muted: rgba(45, 52, 54, 0.6);
+  --border-color: rgba(255, 107, 107, 0.3);
+  --card-bg: rgba(255, 255, 255, 0.25);
+}
+
+body.cloudy {
+  --text-primary: #2d3436;
+  --text-secondary: rgba(45, 52, 54, 0.8);
+  --text-muted: rgba(45, 52, 54, 0.6);
+  --border-color: rgba(77, 150, 255, 0.3);
+  --card-bg: rgba(255, 255, 255, 0.2);
+}
+
+body.rainy {
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(79, 172, 254, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.15);
+}
+
+body.stormy {
+  --text-primary: #f43a3a;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(75, 108, 183, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.1);
+}
+
+body.night {
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(52, 152, 219, 0.3);
+  --card-bg: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Default background - will be dynamically changed based on weather */
+  background: var(--primary-gradient);
+  background-attachment: fixed;
+  background-size: 400% 400%;
+  min-height: 100vh;
+  color: var(--text-primary);
+  
+  /* Smooth background animation */
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Weather-specific background classes */
+body.sunny {
+  background: var(--sunny-gradient);
+  animation: sunnyShift 20s ease infinite;
+}
+
+body.cloudy {
+  background: var(--cloudy-gradient);
+  animation: cloudyShift 18s ease infinite;
+}
+
+body.rainy {
+  background: var(--rainy-gradient);
+  animation: rainyShift 12s ease infinite;
+}
+
+body.stormy {
+  background: var(--stormy-gradient);
+  animation: stormyShift 10s ease infinite;
+}
+
+body.night {
+  background: var(--night-gradient);
+  animation: nightShift 25s ease infinite;
+}
+
+@keyframes sunnyShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes cloudyShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes rainyShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes stormyShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes nightShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Glassmorphism effects */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: var(--hover-bg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow), var(--glow);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Floating animation for weather elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Additional animations for dynamic components */
+@keyframes sunnyPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px rgba(255, 217, 61, 0.6));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(255, 217, 61, 0.8));
+  }
+}
+
+@keyframes cloudyFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(-5px) translateX(3px);
+  }
+  66% {
+    transform: translateY(3px) translateX(-3px);
+  }
+}
+
+@keyframes rainyBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes stormyShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-3px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes nightGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(52, 152, 219, 0.5)) brightness(0.9);
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(4, 142, 234, 0.7)) brightness(1);
+  }
+}
+
+@keyframes raindrop {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes lightning {
+  0%, 95%, 100% {
+    opacity: 0;
+  }
+  96%, 99% {
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
+}
